@@ -1,13 +1,21 @@
 # NUSANTARA VOYAGE — Ekspedisi Rempah
 
-![make.fun badge](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)
-![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/Amiou9/best-space-exploration-game-20261204-1200/rank.svg)
-![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/Amiou9/best-space-exploration-game-20261204-1200/reward.svg)
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/Amiou9/best-space-exploration-game-20261204-1200/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/Amiou9/best-space-exploration-game-20261204-1200/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
 
 Game eksplorasi luar angkasa 3D (three.js) di **Sistem Bintang Nusantara**.
 Kau Kapten KM **Elang Laut**: terbang antariksa, kunjungi 8 planet yang dinamai
-pulau Indonesia, kumpulkan **8 Rempah** dan **4 Kristal**, hindari sabuk
-asteroid, lalu kembali ke **Stasiun Nusantara** sebelum lambungmu hancur.
+pulau Indonesia — Jawa, Sumatera, Kalimantan, Sulawesi, Bali, Lombok, Flores,
+Papua — kumpulkan **8 Rempah** dan **4 Kristal**, hindari sabuk asteroid
+70 bongkah, lalu kembali ke **Stasiun Nusantara** sebelum lambungmu hancur.
+Bahan bakar membuat rute jadi keputusan: boros saat boost, isi ulang cepat di
+dekat stasiun, pelan di dekat planet. Ada radar minimap, HUD lengkap, log
+penemuan, save otomatis (localStorage), suara sintetis WebAudio tanpa file
+audio, dan tata letak deterministik via `?seed=` serta `?shot=start|play|end`.
+
+Entri untuk [make.fun — Make the best space exploration game](https://make.fun/bounty/best-space-exploration-game-20261204-1200).
+Kode referral: `f2azfct1`.
 
 ## Cara main
 
@@ -23,18 +31,6 @@ asteroid, lalu kembali ke **Stasiun Nusantara** sebelum lambungmu hancur.
 | P | Jeda |
 | M | Suara on/off |
 | R | Ulangi (saat misi selesai/gagal) |
-
-## Yang ada di game
-
-- **Misi jelas**: "Ekspedisi Rempah" — kumpulkan 8 Rempah + 4 Kristal, kembali ke stasiun. Skor + bonus waktu.
-- **Bahan bakar** yang membuat rute jadi keputusan: boros saat boost, isi ulang cepat di dekat stasiun, pelan di dekat planet.
-- **8 planet** (Jawa, Sumatera, Kalimantan, Sulawesi, Bali, Lombok, Flores, Papua) dengan tekstur prosedural dan kalimat penemuan masing-masing — setiap planet yang pertama kali didekati masuk ke **log penemuan**.
-- **Sabuk asteroid** 70 bongkah: tabrakan mengurangi lambung 12 dan melempar kapal.
-- **Radar minimap** (kanan atas): bintang, planet, stasiun, pickup, dan kapal — top-down.
-- **HUD lengkap**: objektif, jumlah Rempah/Kristal, bar bahan bakar dan lambung, kecepatan, log.
-- **Save otomatis** (localStorage): perjalanan berlanjut dari menu utama, plus rekor skor terbaik.
-- **Suara sintetis WebAudio**: pickup, penemuan, tabrakan, fanfare misi selesai, dengung mesin mengikuti throttle. Tanpa file audio.
-- **Deterministik**: `?seed=` mengatur tata letak sistem; `?shot=start|play|end` menata keadaan untuk screenshot.
 
 ## Menjalankan
 
