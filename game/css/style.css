@@ -1,0 +1,87 @@
+/* NUSANTARA VOYAGE — HUD bergaya kokpit: gelap, emas, kaca buram. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #05070d; }
+body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #eaf2f8; }
+#game, #game canvas { position: fixed; inset: 0; display: block; }
+.hidden { display: none !important; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+#objective-bar {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  background: rgba(8, 18, 32, 0.82); border: 1px solid rgba(255, 209, 102, 0.55);
+  border-radius: 8px; padding: 8px 18px; font-size: 15px; font-weight: 600;
+  letter-spacing: 0.3px; color: #ffd166; white-space: nowrap;
+}
+#resources {
+  position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px;
+}
+.res {
+  background: rgba(8, 18, 32, 0.82); border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px; padding: 5px 12px; font-size: 14px;
+}
+.res b { color: #ffd166; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dot.gold { background: #ffd166; box-shadow: 0 0 8px #ffd166; }
+.dot.cyan { background: #4cc9f0; box-shadow: 0 0 8px #4cc9f0; }
+#radar {
+  position: absolute; top: 14px; right: 14px; width: 180px; height: 180px;
+  border: 1px solid rgba(255, 209, 102, 0.4); border-radius: 50%;
+  background: rgba(8, 18, 32, 0.6);
+}
+#meters { position: absolute; left: 14px; bottom: 14px; width: 260px; display: grid; gap: 8px; }
+.meter {
+  background: rgba(8, 18, 32, 0.82); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px; padding: 7px 10px; font-size: 12px;
+  display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 8px;
+}
+.meter label { color: #8a93a6; letter-spacing: 0.6px; font-weight: 700; }
+.meter span { text-align: right; font-weight: 700; }
+.bar { height: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 5px; overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; transition: width 0.2s; }
+.fill.fuel { background: linear-gradient(90deg, #ffb703, #ffd166); }
+.fill.hull { background: linear-gradient(90deg, #e63946, #ff6b6b); }
+.fill.low { animation: blink 0.7s infinite alternate; }
+@keyframes blink { from { opacity: 1; } to { opacity: 0.45; } }
+#log {
+  position: absolute; right: 14px; bottom: 14px; width: 330px;
+  font-size: 13px; line-height: 1.5; text-align: right;
+}
+#log div {
+  background: rgba(8, 18, 32, 0.75); border-right: 3px solid #ffd166;
+  border-radius: 4px; padding: 4px 10px; margin-top: 4px; display: inline-block;
+}
+#toast {
+  position: absolute; top: 110px; left: 50%; transform: translateX(-50%);
+  background: rgba(230, 57, 70, 0.9); border-radius: 8px; padding: 9px 20px;
+  font-size: 15px; font-weight: 700;
+}
+
+.overlay {
+  position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(5, 10, 20, 0.55), rgba(5, 7, 13, 0.88));
+}
+.panel {
+  max-width: 560px; width: 92%; text-align: center; padding: 34px 30px;
+  background: rgba(8, 18, 32, 0.92); border: 1px solid rgba(255, 209, 102, 0.5);
+  border-radius: 14px;
+}
+.panel h1 { font-size: 52px; line-height: 1.02; letter-spacing: 4px; color: #ffd166; }
+.panel h2 { font-size: 36px; letter-spacing: 2px; color: #ffd166; }
+.tagline { color: #4cc9f0; letter-spacing: 2px; font-size: 13px; margin: 10px 0 16px; text-transform: uppercase; }
+.story { font-size: 15px; line-height: 1.6; color: #dbe7f3; margin: 12px 0; }
+.story b { color: #ffd166; }
+.controls {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; text-align: left;
+  font-size: 13.5px; color: #c6d3e0; margin: 18px auto 6px; max-width: 420px;
+}
+.controls b { color: #fff; background: rgba(255, 255, 255, 0.12); border-radius: 4px; padding: 1px 7px; }
+button.big {
+  pointer-events: auto; cursor: pointer; display: block; width: 100%; margin-top: 14px;
+  padding: 13px; font-size: 16px; font-weight: 800; letter-spacing: 1px;
+  color: #111; background: #ffd166; border: none; border-radius: 9px;
+}
+button.big:hover { background: #ffdf8a; }
+button.big.ghost { background: transparent; color: #ffd166; border: 1px solid #ffd166; }
+button.big.ghost:hover { background: rgba(255, 209, 102, 0.12); }
+.note { margin-top: 14px; font-size: 13px; color: #8a93a6; }

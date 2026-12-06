@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUSANTARA VOYAGE — Ekspedisi Rempah</title>
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="hidden-until-start">
+  <div id="objective-bar"><span id="objective">Kumpulkan Rempah 0/8 dan Kristal 0/4</span></div>
+  <div id="resources">
+    <span class="res"><span class="dot gold"></span>Rempah <b id="rempah">0/8</b></span>
+    <span class="res"><span class="dot cyan"></span>Kristal <b id="kristal">0/4</b></span>
+  </div>
+  <canvas id="radar" width="180" height="180" title="Radar sistem"></canvas>
+  <div id="meters">
+    <div class="meter"><label>BAHAN BAKAR</label><div class="bar"><div id="fuel-fill" class="fill fuel"></div></div><span id="fuel-num">100%</span></div>
+    <div class="meter"><label>LAMBUNG</label><div class="bar"><div id="hull-fill" class="fill hull"></div></div><span id="hull-num">100%</span></div>
+    <div class="meter"><label>KECEPATAN</label><span id="speed">0 u/dtk</span></div>
+  </div>
+  <div id="log"></div>
+  <div id="toast" class="hidden"></div>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="panel">
+    <h1>NUSANTARA<br>VOYAGE</h1>
+    <p class="tagline">Ekspedisi Rempah — Sistem Bintang Nusantara, 2026</p>
+    <p class="story">Kau Kapten KM <b>Elang Laut</b>. Delapan planet menanti, rempah dan kristal
+    tersebar di antaranya, sabuk asteroid mengintai. Kumpulkan <b>8 Rempah</b> dan
+    <b>4 Kristal</b>, lalu kembali ke <b>Stasiun Nusantara</b> sebelum lambungmu hancur.</p>
+    <div class="controls">
+      <div><b>W / ↑</b> gas</div><div><b>S / ↓</b> mundur</div>
+      <div><b>A / D</b> belok</div><div><b>Q / E</b> geser</div>
+      <div><b>Shift</b> boost</div><div><b>Spasi</b> rem</div>
+      <div><b>Drag mouse</b> arah pandang</div><div><b>P</b> jeda &nbsp; <b>M</b> suara</div>
+    </div>
+    <button id="start-btn" class="big">▶ MULAI EKSPEDISI</button>
+    <button id="continue-btn" class="big ghost">↻ LANJUTKAN PERJALANAN</button>
+    <p id="save-note" class="note"></p>
+  </div>
+</div>
+
+<div id="pause-screen" class="overlay hidden">
+  <div class="panel">
+    <h2>JEDA</h2>
+    <p class="story">Kapal melayang. Bahan bakar terisi pelan di dekat stasiun.</p>
+    <button id="resume-btn" class="big">▶ LANJUTKAN</button>
+  </div>
+</div>
+
+<div id="over-screen" class="overlay hidden">
+  <div class="panel">
+    <h2>MISI GAGAL</h2>
+    <p id="over-stats" class="story"></p>
+    <button id="over-restart-btn" class="big">↻ COBA LAGI (R)</button>
+    <button id="over-menu-btn" class="big ghost">MENU UTAMA</button>
+  </div>
+</div>
+
+<div id="complete-screen" class="overlay hidden">
+  <div class="panel">
+    <h2>🎉 MISI SELESAI!</h2>
+    <p class="story">Rempah Nusantara sampai di stasiun. Sistem bintang ini kini mengenal namamu, Kapten.</p>
+    <p id="complete-stats" class="story"></p>
+    <button id="again-btn" class="big">↻ EKSPEDISI LAGI (R)</button>
+    <button id="menu-btn" class="big ghost">MENU UTAMA</button>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
